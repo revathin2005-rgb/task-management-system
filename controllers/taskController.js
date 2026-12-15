@@ -233,13 +233,31 @@ const deleteTask = async (req, res) => {
   }
 };
 
-// Get task statistics
+
 const getTaskStats = async (req, res) => {
   try {
     const totalTasks = await Task.countDocuments();
-    const pendingTasks = await Task.countDocuments({ status: 'Pending' });
-    const inProgressTasks = await Task.countDocuments({ status: 'In Progress' });
-    const completedTasks = await Task.countDocuments({ status: 'Completed' });
+
+    const pendingTasks = await Task.countDocuments({
+      status: 'Pending'
+    });
+
+    const inProgressTasks = await Task.countDocuments({
+      status: 'In Progress'
+    });
+
+    const completedTasks = await Task.countDocuments({
+      status: 'Completed'
+    });
+
+    const highPriorityTasks = await Task.countDocuments({
+      priority: 'High'
+    });
+
+    const overdueTasks = await Task.countDocuments({
+      dueDate: { $lt: new Date() },
+      status: { $ne: 'Completed' }
+    });
 
     res.status(200).json({
       success: true,
@@ -247,7 +265,9 @@ const getTaskStats = async (req, res) => {
         totalTasks,
         pendingTasks,
         inProgressTasks,
-        completedTasks
+        completedTasks,
+        highPriorityTasks,
+        overdueTasks
       }
     });
 
@@ -258,6 +278,7 @@ const getTaskStats = async (req, res) => {
     });
   }
 };
+
 module.exports = {
   createTask,
   getAllTasks,
