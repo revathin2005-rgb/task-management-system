@@ -22,6 +22,14 @@ app.get('/', (req, res) => {
     message: 'Task Management API is running!'
   });
 });
+// Health Check Route
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'API is healthy',
+    timestamp: new Date()
+  });
+});
 
 // Task Routes
 app.use('/api/tasks', taskRoutes);
