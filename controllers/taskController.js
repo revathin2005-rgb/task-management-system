@@ -87,7 +87,16 @@ const getAllTasks = async (req, res) => {
       sortOption = { dueDate: 1 };
     }
 
-    const tasks = await Task.find(filter).sort(sortOption);
+    let tasks = await Task.find(filter).sort(sortOption);
+
+// Move tasks without dueDate to the end
+if (sort === 'dueDate') {
+  tasks.sort((a, b) => {
+    if (!a.dueDate) return 1;
+    if (!b.dueDate) return -1;
+    return new Date(a.dueDate) - new Date(b.dueDate);
+  });
+}
 
     res.status(200).json({
       success: true,
