@@ -1,5 +1,6 @@
 
 const Task = require('../models/taskModel');
+const mongoose = require('mongoose');
 
 // Create a new task
 
@@ -89,9 +90,20 @@ const getAllTasks = async (req, res) => {
 };
 
 // Get single task
+
 const getTaskById = async (req, res) => {
   try {
-    const task = await Task.findById(req.params.id);
+    const { id } = req.params;
+
+    // Validate MongoDB ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
+    const task = await Task.findById(id);
 
     if (!task) {
       return res.status(404).json({
@@ -112,6 +124,7 @@ const getTaskById = async (req, res) => {
     });
   }
 };
+
 // Update task
 const updateTask = async (req, res) => {
   try {
