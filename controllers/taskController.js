@@ -41,36 +41,50 @@ const createTask = async (req, res) => {
 
   
 
-// Get all tasks
 
-// Get all tasks with Filter, Search and Sort
 const getAllTasks = async (req, res) => {
   try {
     const { status, priority, search, sort } = req.query;
 
-    // Filter
-    let filter = {};
+    // Validate status
+    const allowedStatuses = ['Pending', 'In Progress', 'Completed'];
 
-    if (status) {
-      filter.status = status;
+    if (status && !allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid status filter'
+      });
     }
 
-    if (priority) {
-      filter.priority = priority;
+    // Validate priority
+    const allowedPriorities = ['Low', 'Medium', 'High'];
+
+    if (priority && !allowedPriorities.includes(priority)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid priority filter'
+      });
     }
 
-    // Search by title
-    if (search) {
-      filter.title = { $regex: search, $options: 'i' };
+    // Build filter
+    const filter = {};
+
+    if (status) filter.status = status;
+    if (priority) filter.priority = priority;
+
+    // Escape special regex characters
+    if (search && search.trim()) {
+      const safeSearch = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.title = { $regex: safeSearch, $options: 'i' };
     }
 
-    // Sort
+    // Sorting
     let sortOption = {};
 
     if (sort === 'createdAt') {
-      sortOption.createdAt = -1;
+      sortOption = { createdAt: -1 };
     } else if (sort === 'dueDate') {
-      sortOption.dueDate = 1;
+      sortOption = { dueDate: 1 };
     }
 
     const tasks = await Task.find(filter).sort(sortOption);
@@ -88,6 +102,7 @@ const getAllTasks = async (req, res) => {
     });
   }
 };
+
 
 // Get single task
 
