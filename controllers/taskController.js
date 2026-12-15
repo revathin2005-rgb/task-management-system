@@ -2,12 +2,21 @@
 const Task = require('../models/taskModel');
 
 // Create a new task
+
 const createTask = async (req, res) => {
   try {
     const { title, description, status, priority, dueDate } = req.body;
 
+    // Validate title
+    if (!title || !title.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Task title is required'
+      });
+    }
+
     const task = await Task.create({
-      title,
+      title: title.trim(),
       description,
       status,
       priority,
@@ -27,6 +36,9 @@ const createTask = async (req, res) => {
     });
   }
 };
+
+
+  
 
 // Get all tasks
 
