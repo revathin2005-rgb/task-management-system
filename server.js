@@ -25,6 +25,13 @@ app.get('/', (req, res) => {
 
 // Task Routes
 app.use('/api/tasks', taskRoutes);
+// Route Not Found Middleware
+app.use((req, res, next) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found'
+  });
+});
 
 // Error Middleware (must be last)
 app.use(errorMiddleware);
