@@ -183,9 +183,20 @@ const updateTask = async (req, res) => {
 };
 
 // Delete task
+
 const deleteTask = async (req, res) => {
   try {
-    const task = await Task.findByIdAndDelete(req.params.id);
+    const { id } = req.params;
+
+    // Validate MongoDB ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
+    const task = await Task.findByIdAndDelete(id);
 
     if (!task) {
       return res.status(404).json({
@@ -206,6 +217,7 @@ const deleteTask = async (req, res) => {
     });
   }
 };
+
 // Get task statistics
 const getTaskStats = async (req, res) => {
   try {
