@@ -74,8 +74,9 @@ Create a `.env` file in the project root:
 
 ```env
 PORT=5001
-MONGO_URI=mongodb://127.0.0.1:27017/learner
+MONGO_URI=your_mongodb_connection_string
 ```
+For local development, configure MongoDB Atlas or a local MongoDB connection string in the .env file.
 
 Make sure MongoDB is running locally.
 
@@ -105,7 +106,9 @@ http://localhost:5001
 
 ## API Endpoints
 
-Base URL: `http://localhost:5001`
+Local Base URL: http://localhost:5001
+
+Production Base URL: https://task-management-system-kd2a.onrender.com
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -177,10 +180,21 @@ The API includes error handling for invalid task IDs, missing required fields, i
 
 API endpoints can be tested using Postman.
 
+## Deployment
+
+The API is deployed on Render and uses MongoDB Atlas.
+
+Live API URL:
+https://task-management-system-kd2a.onrender.com
+
+Health Check:
+https://task-management-system-kd2a.onrender.com/api/health
+
+Get All Tasks:
+https://task-management-system-kd2a.onrender.com/api/tasks
+
 ## Future Improvements
 
-- MongoDB Atlas integration
-- Cloud deployment
 - User authentication
 - Frontend dashboard
 
