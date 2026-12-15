@@ -126,10 +126,34 @@ const getTaskById = async (req, res) => {
 };
 
 // Update task
+
 const updateTask = async (req, res) => {
   try {
+    const { id } = req.params;
+    const { title } = req.body;
+
+    // Validate MongoDB ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid task ID'
+      });
+    }
+
+    // Validate title if provided
+    if (title !== undefined && (typeof title !== 'string' || !title.trim())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Task title cannot be empty'
+      });
+    }
+
+    if (title !== undefined) {
+      req.body.title = title.trim();
+    }
+
     const task = await Task.findByIdAndUpdate(
-      req.params.id,
+      id,
       req.body,
       {
         new: true,
@@ -157,6 +181,7 @@ const updateTask = async (req, res) => {
     });
   }
 };
+
 // Delete task
 const deleteTask = async (req, res) => {
   try {
