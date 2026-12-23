@@ -92,6 +92,57 @@ The server runs at:
 http://localhost:5001
 ```
 
+## React Frontend
+
+The complete React frontend is located in [`frontend`](./frontend). It uses
+Vite, React Router, Axios, and Lucide icons and connects to the real Express API.
+
+### Frontend setup
+
+From the repository root:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+Set `VITE_API_URL` in `frontend/.env` to the backend origin:
+
+```env
+VITE_API_URL=http://localhost:5001
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+For a separately deployed frontend, set `VITE_API_URL` to the production backend
+URL. Configure the backend `FRONTEND_URL` environment variable with the
+comma-separated frontend origin(s), for example:
+
+```env
+FRONTEND_URL=https://your-taskflow.vercel.app
+```
+
+The frontend includes a `vercel.json` SPA rewrite for direct route navigation.
+
+### Frontend build
+
+```bash
+cd frontend
+npm run build
+npm run preview
+```
+
 ## Task Model
 
 | Field | Description |

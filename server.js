@@ -1,6 +1,7 @@
 
 const express = require('express');
 const dotenv = require('dotenv');
+const cors = require('cors');
 const connectDB = require('./config/db');
 const taskRoutes = require('./routes/taskRoutes');
 const errorMiddleware = require('./middleware/errorMiddleware');
@@ -11,6 +12,15 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+
+const frontendOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(',').map((origin) => origin.trim()).filter(Boolean)
+  : true;
+
+app.use(cors({
+  origin: frontendOrigins,
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
+}));
 
 // MongoDB Connection
 connectDB();
